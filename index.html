@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Letter</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #eaeef6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .mobile-container {
+            width: 100%;
+            max-width: 412px; 
+            height: 90vh;
+            max-height: 850px;
+            background: linear-gradient(135deg, #e0eafc, #cfdef3);
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 8px solid #fff;
+        }
+
+        .hearts-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.6;
+        }
+
+        .envelope-wrapper {
+            position: absolute;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.8s ease-in-out;
+            cursor: pointer;
+        }
+
+        .envelope {
+            width: 160px;
+            height: 110px;
+            background-color: #5592e6;
+            position: relative;
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 80px solid transparent;
+            border-right: 80px solid transparent;
+            border-top: 60px solid #6fa3ef;
+            transform-origin: top;
+            transition: transform 0.4s ease;
+            z-index: 3;
+        }
+
+        .envelope::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 80px solid #4b86dc;
+            border-right: 80px solid #4b86dc;
+            border-bottom: 55px solid #437cd3;
+            border-radius: 0 0 8px 8px;
+            z-index: 2;
+        }
+
+        .heart-btn {
+            position: absolute;
+            top: 45px;
+            left: 65px;
+            width: 30px;
+            height: 30px;
+            background-color: #ff6b81;
+            transform: rotate(-45deg);
+            z-index: 4;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .heart-btn::before, .heart-btn::after {
+            content: '';
+            width: 30px;
+            height: 30px;
+            background-color: #ff6b81;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .heart-btn::before { top: -15px; left: 0; }
+        .heart-btn::after { left: 15px; top: 0; }
+
+        .heart-btn-inner {
+            width: 10px;
+            height: 10px;
+            background-color: #fff;
+            border-radius: 50%;
+            z-index: 5;
+            transform: translate(2px, -2px);
+        }
+
+        .envelope-hint {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #4b86dc;
+            font-weight: 600;
+            letter-spacing: 1px;
+            animation: bounce 1.5s infinite;
+        }
+
+        .letter-card {
+            width: 85%;
+            height: 85%;
+            background: #fffdf6; 
+            background-image: linear-gradient(#e8e2d5 1px, transparent 1px);
+            background-size: 100% 28px;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            padding: 35px 25px 25px 25px;
+            position: relative;
+            z-index: 5;
+            opacity: 0;
+            transform: translateY(50px) scale(0.95);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            pointer-events: none;
+            border-left: 2px solid #ffccd5; 
+        }
+
+        .photo-frame {
+            width: 100%;
+            height: 200px; 
+            background-color: #fff;
+            padding: 8px 8px 20px 8px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+            transform: rotate(-2deg);
+            margin-bottom: 20px;
+            border: 1px solid #eee;
+            flex-shrink: 0;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background-color: #ddd; 
+        }
+
+        .letter-content {
+            font-size: 15px;
+            line-height: 28px; 
+            color: #444;
+            font-style: italic;
+            overflow-y: auto; 
+            flex-grow: 1;
+            padding-right: 5px;
+        }
+
+        .name-jepi {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 28px;
+            color: #e63946; 
+            font-style: normal;
+            font-weight: normal;
+            display: inline-block;
+            line-height: 10px;
+        }
+
+        .letter-content::-webkit-scrollbar {
+            width: 4px;
+        }
+        .letter-content::-webkit-scrollbar-thumb {
+            background-color: #ddd;
+            border-radius: 4px;
+        }
+
+        .letter-footer {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #555;
+            text-align: right;
+            font-weight: 600;
+            font-style: normal;
+            font-family: 'Courier New', Courier, monospace;
+            border-top: 1px dashed #ddd;
+            padding-top: 10px;
+            flex-shrink: 0;
+        }
+
+        .name-kiel {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 26px;
+            color: #e63946;
+            font-weight: normal;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .mobile-container.open .envelope-wrapper {
+            opacity: 0;
+            transform: translateY(-100px) scale(0.8);
+            pointer-events: none;
+        }
+
+        .mobile-container.open .letter-card {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .sparkle-heart {
+            position: absolute;
+            background-color: #ffb3c1;
+            transform: rotate(-45deg);
+            opacity: 0;
+            animation: floatUp 4s infinite linear;
+        }
+        .sparkle-heart::before, .sparkle-heart::after {
+            content: '';
+            width: 100%;
+            height: 100%;
+            background-color: #ffb3c1;
+            border-radius: 50%;
+            position: absolute;
+        }
+        .sparkle-heart::before { top: -50%; left: 0; }
+        .sparkle-heart::after { left: 50%; top: 0; }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(-45deg) scale(0.5); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-10vh) rotate(-45deg) scale(1.2); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-container" id="mainContainer">
+
+        <div class="hearts-bg" id="heartsBg"></div>
+
+        <div class="envelope-wrapper" id="envelopeWrapper" onclick="openLetter()">
+            <div class="envelope">
+                <div class="heart-btn">
+                    <div class="heart-btn-inner"></div>
+                </div>
+            </div>
+            <p class="envelope-hint">Click to open ❤</p>
+        </div>
+
+        <div class="letter-card">
+            
+            <div class="photo-frame">
+                <img src="jep.jpg" alt="Landscape Photo">
+            </div>
+
+            <div class="letter-content">
+                <p>Hai <span class="name-jepi">Jepi</span>- Bebe,</p>
+                <p>Peekabooo! Hello bebee! I don't know why I just wanna make this small and short 
+                    love letter for you, hehe! Good mowning? Good afternoon??? Gooodd evening?? or 
+                    whenever you read this, I just wanna say, I'm souu proud of youu bebee, apapun 
+                    yang sudah kamu archive hari ini, kamu keren bebee, you did well & you did 
+                    extremely amazingg, I love you soo much, take a good care of yourself bebee, 
+                    eat well, sleep well, and rest well, also drink more bebee, you should be healthy 
+                    okayy?? You deserve all the good stuff to happen in your life, and you deserve to 
+                    have a deeeep comfortable sleep todayy. Be happy bebee and may you surrounded by a 
+                    looot of good people in your life, because someone with a kind and warm heart deserve 
+                    to be loved and treated kindly and warmly as how their heart is. Also you deserve to 
+                    be happy bebee! I might not always gonna be someone who can make you happy and laugh, 
+                    but I do really hope you always find your reason to at least smile once per day! 
+                    Whenever you need me, I'll be there for you bebee, I'll be your home, I'll be your ears 
+                    and I'll be your shoulder if you want to share your weight to mee, I'll stay and I'll 
+                    always gonna wait for youu. Semangat yaa bebe untuk semua kegiatan kamuu, hari hari 
+                    kamuu, semoga semuanya tetap bisa berjalan dengan lancar dan sesuai dengan rencana kamuu, 
+                    sekali lagi.... I love you bebeee, I love you to the moon and back, I love you all the 
+                    way in into my heart, I love you in every situation and every universe, I love you every 
+                    single time.</p>
+            </div>
+
+            <div class="letter-footer">
+                —forever yours,<span class="name-kiel">Kiel</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function openLetter() {
+            const container = document.getElementById('mainContainer');
+            container.classList.add('open');
+        }
+
+        function createHearts() {
+            const bg = document.getElementById('heartsBg');
+            const heartCount = 15;
+
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('sparkle-heart');
+                
+                const size = Math.random() * 8 + 8;
+                heart.style.width = `${size}px`;
+                heart.style.height = `${size}px`;
+
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.animationDelay = `${Math.random() * 5}s`;
+                heart.style.animationDuration = `${Math.random() * 3 + 3}s`;
+                
+                bg.appendChild(heart);
+            }
+        }
+
+        createHearts();
+    </script>
+</body>
+</html>
